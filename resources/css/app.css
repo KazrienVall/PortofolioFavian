@@ -1,0 +1,269 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@font-face {
+  font-family: 'MinecraftTen';
+  src: url('../fonts/MinecraftTen.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MinecraftRegular';
+  src: url('../fonts/MinecraftRegular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-minecraft: 'MinecraftTen', 'MinecraftRegular', monospace;
+  --font-pixel: 'MinecraftRegular', monospace;
+
+  --color-apple-black: #000000;
+  --color-apple-canvas: #050507;
+  --color-apple-surface: #121214;
+  --color-apple-secondary: #161618;
+  --color-apple-tertiary: #1c1c1e;
+  --color-apple-blue: #0071e3;
+  --color-apple-cyan: #64d2ff;
+  --color-apple-gold: #ffd60a;
+  --color-apple-green: #30d158;
+  --color-apple-discord: #5865f2;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #050507;
+    color: #f5f5f7;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050507;
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  textarea:disabled,
+  select:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #64d2ff;
+    outline-offset: 2px;
+  }
+}
+
+.font-minecraft {
+  font-family: var(--font-minecraft);
+  letter-spacing: 0.04em;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.minecraft-title-shadow {
+  text-shadow: 4px 4px 0 #12131a, 7px 7px 0 rgba(0, 0, 0, 0.78);
+}
+
+/* Header-only glass treatment (dose-capped to sticky navigation) */
+.lokakala-header-glass {
+  background: rgba(5, 5, 7, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Solid matte surface cards with subtle top specular hairline */
+.lokakala-card {
+  position: relative;
+  background-color: #121214;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lokakala-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lokakala-card-interactive {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lokakala-card-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background-color: #16161a;
+}
+
+/* Minecraft BareBones primary pixel GUI button (WCAG AA compliant contrast) */
+.btn-barebones {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 28px;
+  background-color: #5a5a5a;
+  color: #ffffff;
+  font-family: var(--font-minecraft);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  letter-spacing: 0.05em;
+  text-shadow: 2px 2px 0 #1f1f1f;
+  border: 3px solid #000000;
+  border-radius: 0;
+  box-shadow:
+    inset 3px 3px 0 0 #9a9a9a,
+    inset -3px -5px 0 0 #343434,
+    0 8px 20px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.btn-barebones:hover {
+  background-color: #276e17;
+  text-shadow: 2px 2px 0 #0e3807;
+  box-shadow:
+    inset 3px 3px 0 0 #42c536,
+    inset -3px -5px 0 0 #114c0b,
+    0 10px 24px rgba(39, 110, 23, 0.42);
+}
+
+.btn-barebones:active {
+  background-color: #1f5a12;
+  box-shadow:
+    inset 3px 5px 0 0 #114c0b,
+    inset -3px -3px 0 0 #42c536;
+  transform: translateY(2px);
+}
+
+.btn-barebones.is-copied {
+  background-color: #276e17;
+  text-shadow: 2px 2px 0 #0e3807;
+  box-shadow:
+    inset 3px 3px 0 0 #42c536,
+    inset -3px -5px 0 0 #114c0b,
+    0 10px 24px rgba(39, 110, 23, 0.42);
+}
+
+.btn-apple-primary {
+  background-color: #f5f5f7;
+  color: #000000;
+  font-weight: 600;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-apple-primary:hover:not(:disabled) {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-apple-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-apple-primary:disabled {
+  opacity: 0.65;
+}
+
+.btn-apple-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f5f5f7;
+  border: 1px solid #6e6e77;
+  font-weight: 600;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-apple-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #a1a1aa;
+}
+
+/* Fluid editorial scale */
+.hero-display-title {
+  font-size: clamp(2.5rem, 6.2vw, 5.25rem);
+  line-height: 1.06;
+}
+
+.section-display-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.14;
+}
+
+/* Scroll reveal only when reduced motion is not requested */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal-ready .pop-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .js-reveal-ready .pop-reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pop-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
